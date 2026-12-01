@@ -1,4 +1,3 @@
-
 import os
 import streamlit as st
 from dotenv import load_dotenv
@@ -24,7 +23,15 @@ st.set_page_config(
 
 load_dotenv()
 
+# First check local environment variable
 API_KEY = os.getenv("GROQ_API_KEY")
+
+# Check Streamlit Cloud Secrets
+try:
+    API_KEY = st.secrets.get("GROQ_API_KEY", API_KEY)
+except Exception:
+    pass
+
 MODEL_NAME = "openai/gpt-oss-20b"
 
 client = None
@@ -121,7 +128,11 @@ job search feature is actually available.
 def get_ai_response(chat_id):
 
     if client is None:
-        return "API key not found. Please check your .env file."
+        return (
+            "Groq API key not found. "
+            "Please add GROQ_API_KEY in Streamlit Secrets "
+            "or your local .env file."
+        )
 
     messages = [
         {
@@ -148,23 +159,34 @@ def get_ai_response(chat_id):
             max_tokens=1500
         )
 
-        return response.choices[0].message.content
+        answer = response.choices[0].message.content
+
+        return answer or "Sorry, I could not generate a response."
 
     except Exception as e:
 
         error = str(e)
 
         if "401" in error:
-            return "Authentication failed. Please check your Groq API key."
+            return (
+                "Authentication failed. "
+                "Please check your Groq API key."
+            )
 
         elif "429" in error:
-            return "Rate limit reached. Please wait and try again."
+            return (
+                "API rate limit reached. "
+                "Please wait and try again."
+            )
 
         elif "model" in error.lower():
-            return "The selected model may be unavailable. Check Groq Console."
+            return (
+                "The selected AI model may be unavailable. "
+                "Please check the model in Groq Console."
+            )
 
         else:
-            return f"Error: {error}"
+            return f"Something went wrong: {error}"
 
 
 # ==========================================
@@ -245,12 +267,16 @@ messages = db.get_messages(st.session_state.chat_id)
 if not messages:
 
     st.markdown(
-        "<h2 style='text-align:center;'>Welcome to CareerNexus AI 👋</h2>",
+        "<h2 style='text-align:center;'>"
+        "Welcome to CareerNexus AI 👋"
+        "</h2>",
         unsafe_allow_html=True
     )
 
     st.markdown(
-        "<p style='text-align:center;'>Your journey towards a successful career starts here.</p>",
+        "<p style='text-align:center;'>"
+        "Your journey towards a successful career starts here."
+        "</p>",
         unsafe_allow_html=True
     )
 
@@ -265,7 +291,9 @@ if not messages:
             use_container_width=True
         ):
 
-            st.session_state.prompt = "Suggest suitable career options for me."
+            st.session_state.prompt = (
+                "Suggest suitable career options for me."
+            )
             st.rerun()
 
         if st.button(
@@ -273,7 +301,9 @@ if not messages:
             use_container_width=True
         ):
 
-            st.session_state.prompt = "Help me create a professional resume."
+            st.session_state.prompt = (
+                "Help me create a professional resume."
+            )
             st.rerun()
 
     with col2:
@@ -283,7 +313,9 @@ if not messages:
             use_container_width=True
         ):
 
-            st.session_state.prompt = "Help me prepare for a job interview."
+            st.session_state.prompt = (
+                "Help me prepare for a job interview."
+            )
             st.rerun()
 
         if st.button(
@@ -291,7 +323,9 @@ if not messages:
             use_container_width=True
         ):
 
-            st.session_state.prompt = "Create a career roadmap for me."
+            st.session_state.prompt = (
+                "Create a career roadmap for me."
+            )
             st.rerun()
 
 
@@ -311,7 +345,9 @@ for message in messages:
 # CHAT INPUT
 # ==========================================
 
-prompt = st.chat_input("Ask CareerNexus AI anything...")
+prompt = st.chat_input(
+    "Ask CareerNexus AI anything..."
+)
 
 if "prompt" in st.session_state:
 
