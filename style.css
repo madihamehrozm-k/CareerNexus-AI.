@@ -1,0 +1,535 @@
+
+
+/* ==================================================
+   CAREERNEXUS AI
+   Connecting Talent with Opportunities
+   Complete Dynamic Chatbot Design
+   ================================================== */
+
+
+/* ---------- Google Font ---------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* ---------- Global Application ---------- */
+
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #f5f7fc,
+        #eef3ff,
+        #f8f5ff,
+        #f5f7fc
+    );
+
+    background-size: 300% 300%;
+    animation: backgroundFlow 18s ease infinite;
+
+    color: #263445;
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* Animated Background */
+
+@keyframes backgroundFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* Main Content Container */
+
+.block-container {
+    max-width: 1100px;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+
+/* ==================================================
+   SIDEBAR
+   ================================================== */
+
+section[data-testid="stSidebar"] {
+    background: #172238;
+    border-right: 1px solid #26344d;
+}
+
+
+/* Sidebar Text */
+
+section[data-testid="stSidebar"] * {
+    color: #e2e8f0;
+}
+
+
+/* Sidebar Brand */
+
+section[data-testid="stSidebar"] h1 {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+
+    text-shadow:
+        0 0 8px rgba(96, 165, 250, 0.35);
+
+    animation: brandGlow 3s ease-in-out infinite;
+}
+
+
+/* Brand Glow Animation */
+
+@keyframes brandGlow {
+    0%, 100% {
+        text-shadow:
+            0 0 5px rgba(96, 165, 250, 0.25);
+    }
+
+    50% {
+        text-shadow:
+            0 0 14px rgba(129, 140, 248, 0.65);
+    }
+}
+
+
+/* Sidebar Headings */
+
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* Sidebar Captions */
+
+section[data-testid="stSidebar"] p {
+    color: #94a3b8;
+}
+
+
+/* Sidebar Divider */
+
+section[data-testid="stSidebar"] hr {
+    border-color: #354761;
+}
+
+
+/* ==================================================
+   SIDEBAR BUTTONS
+   ================================================== */
+
+section[data-testid="stSidebar"] div.stButton > button {
+    background: linear-gradient(
+        135deg,
+        #263650,
+        #303e62
+    );
+
+    color: #dce6f5;
+
+    border: 1px solid #354761;
+    border-radius: 12px;
+
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: all 0.3s ease;
+}
+
+
+/* Sidebar Button Hover */
+
+section[data-testid="stSidebar"] div.stButton > button:hover {
+    background: linear-gradient(
+        135deg,
+        #354c76,
+        #4c4b91
+    );
+
+    border-color: #818cf8;
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 18px rgba(96, 165, 250, 0.15);
+}
+
+
+/* ==================================================
+   MAIN HEADER
+   ================================================== */
+
+h1 {
+    color: #172033;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+h2,
+h3 {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+
+/* Main Caption */
+
+.stCaption {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   WELCOME SCREEN
+   ================================================== */
+
+.welcome-title {
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed,
+        #06b6d4,
+        #2563eb
+    );
+
+    background-size: 300% auto;
+
+    /* Corrected gradient text properties */
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    font-size: 34px;
+    font-weight: 800;
+
+    text-align: center;
+
+    margin-top: 45px;
+    margin-bottom: 12px;
+
+    animation: titleGradient 6s linear infinite;
+}
+
+
+/* Welcome Title Gradient Animation */
+
+@keyframes titleGradient {
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 300% center;
+    }
+}
+
+
+/* Welcome Subtitle */
+
+.welcome-subtitle {
+    text-align: center;
+
+    color: #64748b;
+    font-size: 15px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==================================================
+   CHAT MESSAGES
+   ================================================== */
+
+div[data-testid="stChatMessage"] {
+    background: rgba(255, 255, 255, 0.95);
+
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+
+    padding: 16px 18px;
+    margin-bottom: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(37, 99, 235, 0.04);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+
+    animation: messageAppear 0.4s ease;
+}
+
+
+/* Chat Message Hover */
+
+div[data-testid="stChatMessage"]:hover {
+    border-color: #bfdbfe;
+
+    box-shadow:
+        0 10px 28px rgba(37, 99, 235, 0.09);
+}
+
+
+/* Message Animation */
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Chat Message Text */
+
+div[data-testid="stChatMessage"] p {
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+
+/* Chat Message Headings */
+
+div[data-testid="stChatMessage"] h1,
+div[data-testid="stChatMessage"] h2,
+div[data-testid="stChatMessage"] h3 {
+    color: #1e293b;
+}
+
+
+/* Chat Lists */
+
+div[data-testid="stChatMessage"] li {
+    color: #334155;
+    line-height: 1.8;
+}
+
+
+/* Chat Tables */
+
+div[data-testid="stChatMessage"] table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+
+/* ==================================================
+   CHAT INPUT
+   ================================================== */
+
+div[data-testid="stChatInput"] {
+    background: #ffffff;
+
+    border: 1px solid #dbe3ef;
+    border-radius: 18px;
+
+    box-shadow:
+        0 4px 18px rgba(15, 23, 42, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+
+/* Input Focus Glow */
+
+div[data-testid="stChatInput"]:focus-within {
+    border-color: #818cf8;
+
+    box-shadow:
+        0 0 0 3px rgba(129, 140, 248, 0.12),
+        0 8px 25px rgba(37, 99, 235, 0.08);
+}
+
+
+/* Input Text */
+
+div[data-testid="stChatInput"] textarea {
+    color: #1e293b;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+
+/* Input Placeholder */
+
+div[data-testid="stChatInput"] textarea::placeholder {
+    color: #94a3b8;
+}
+
+
+/* Send Button */
+
+div[data-testid="stChatInput"] button {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: #ffffff;
+
+    border: none;
+    border-radius: 12px;
+
+    transition: all 0.25s ease;
+}
+
+
+/* Send Button Hover */
+
+div[data-testid="stChatInput"] button:hover {
+    background: linear-gradient(
+        135deg,
+        #1d4ed8,
+        #6d28d9
+    );
+
+    transform: scale(1.06);
+
+    box-shadow:
+        0 4px 12px rgba(99, 102, 241, 0.25);
+}
+
+
+/* ==================================================
+   SUGGESTION BUTTONS
+   ================================================== */
+
+div.stButton > button {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #f0f5ff
+    );
+
+    color: #334155;
+
+    border: 1px solid #dbeafe;
+    border-radius: 14px;
+
+    padding: 13px 15px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    box-shadow:
+        0 4px 12px rgba(37, 99, 235, 0.04);
+
+    transition: all 0.25s ease;
+}
+
+
+/* Suggestion Button Hover */
+
+div.stButton > button:hover {
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #ede9fe
+    );
+
+    color: #4338ca;
+
+    border-color: #818cf8;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 22px rgba(99, 102, 241, 0.15);
+}
+
+
+/* ==================================================
+   THINKING SPINNER
+   ================================================== */
+
+div[data-testid="stSpinner"] p {
+    color: #2563eb;
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   SCROLLBAR
+   ================================================== */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+
+/* ==================================================
+   RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .welcome-title {
+        font-size: 25px;
+    }
+
+    div[data-testid="stChatMessage"] {
+        padding: 12px;
+    }
+
+}
+
+
+/* ==================================================
+   ACCESSIBILITY
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
