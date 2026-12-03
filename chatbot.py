@@ -1,4 +1,6 @@
 import os
+from pathlib import Path
+
 import streamlit as st
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -18,19 +20,35 @@ st.set_page_config(
 
 
 # ==========================================
+# LOAD EXTERNAL CSS
+# ==========================================
+
+def load_css():
+    css_file = Path(__file__).parent / "style.css"
+
+    if css_file.exists():
+        with open(css_file, "r", encoding="utf-8") as file:
+            css = file.read()
+
+        st.markdown(
+            f"<style>{css}</style>",
+            unsafe_allow_html=True
+        )
+
+    else:
+        st.warning("style.css file not found.")
+
+
+load_css()
+
+
+# ==========================================
 # GROQ API CONFIGURATION
 # ==========================================
 
 load_dotenv()
 
-# First check local environment variable
 API_KEY = os.getenv("GROQ_API_KEY")
-
-# Check Streamlit Cloud Secrets
-try:
-    API_KEY = st.secrets.get("GROQ_API_KEY", API_KEY)
-except Exception:
-    pass
 
 MODEL_NAME = "openai/gpt-oss-20b"
 
@@ -51,44 +69,6 @@ db.create_tables()
 
 if "chat_id" not in st.session_state:
     st.session_state.chat_id = None
-
-
-# ==========================================
-# CUSTOM CSS
-# ==========================================
-
-st.markdown("""
-<style>
-
-.stApp {
-    background-color: white;
-    color: black;
-}
-
-section[data-testid="stSidebar"] {
-    background-color: #f5f5f5;
-}
-
-h1, h2, h3, p, label {
-    color: black;
-}
-
-.stChatMessage {
-    background-color: white;
-    border: 1px solid #eeeeee;
-    border-radius: 12px;
-}
-
-.stChatInput textarea {
-    color: black;
-}
-
-div.stButton > button {
-    border-radius: 10px;
-}
-
-</style>
-""", unsafe_allow_html=True)
 
 
 # ==========================================
@@ -116,6 +96,8 @@ Give accurate, clear, friendly and practical answers.
 
 Use simple English.
 
+Use headings and bullet points when helpful.
+
 Do not claim to search live job listings unless a live
 job search feature is actually available.
 """
@@ -130,8 +112,7 @@ def get_ai_response(chat_id):
     if client is None:
         return (
             "Groq API key not found. "
-            "Please add GROQ_API_KEY in Streamlit Secrets "
-            "or your local .env file."
+            "Please check your .env file."
         )
 
     messages = [
@@ -161,7 +142,10 @@ def get_ai_response(chat_id):
 
         answer = response.choices[0].message.content
 
-        return answer or "Sorry, I could not generate a response."
+        if answer:
+            return answer
+
+        return "I could not generate a response. Please try again."
 
     except Exception as e:
 
@@ -175,18 +159,18 @@ def get_ai_response(chat_id):
 
         elif "429" in error:
             return (
-                "API rate limit reached. "
+                "Rate limit reached. "
                 "Please wait and try again."
             )
 
         elif "model" in error.lower():
             return (
-                "The selected AI model may be unavailable. "
-                "Please check the model in Groq Console."
+                "The selected model may be unavailable. "
+                "Please check Groq Console."
             )
 
         else:
-            return f"Something went wrong: {error}"
+            return f"Error: {error}"
 
 
 # ==========================================
@@ -203,9 +187,13 @@ with st.sidebar:
 
     # NEW CHAT BUTTON
 
-    if st.button("➕ New Chat", use_container_width=True):
+    if st.button(
+        "➕ New Chat",
+        use_container_width=True
+    ):
 
         st.session_state.chat_id = db.create_chat("New Chat")
+
         st.rerun()
 
     st.divider()
@@ -225,6 +213,7 @@ with st.sidebar:
         ):
 
             st.session_state.chat_id = chat["id"]
+
             st.rerun()
 
     st.divider()
@@ -262,21 +251,27 @@ if st.session_state.chat_id is None:
 # WELCOME SCREEN
 # ==========================================
 
-messages = db.get_messages(st.session_state.chat_id)
+messages = db.get_messages(
+    st.session_state.chat_id
+)
 
 if not messages:
 
     st.markdown(
-        "<h2 style='text-align:center;'>"
-        "Welcome to CareerNexus AI 👋"
-        "</h2>",
+        """
+        <div class="welcome-title">
+            Welcome to CareerNexus AI 👋
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
     st.markdown(
-        "<p style='text-align:center;'>"
-        "Your journey towards a successful career starts here."
-        "</p>",
+        """
+        <div class="welcome-subtitle">
+            Your journey towards a successful career starts here.
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
@@ -294,6 +289,7 @@ if not messages:
             st.session_state.prompt = (
                 "Suggest suitable career options for me."
             )
+
             st.rerun()
 
         if st.button(
@@ -304,6 +300,7 @@ if not messages:
             st.session_state.prompt = (
                 "Help me create a professional resume."
             )
+
             st.rerun()
 
     with col2:
@@ -316,6 +313,7 @@ if not messages:
             st.session_state.prompt = (
                 "Help me prepare for a job interview."
             )
+
             st.rerun()
 
         if st.button(
@@ -326,6 +324,7 @@ if not messages:
             st.session_state.prompt = (
                 "Create a career roadmap for me."
             )
+
             st.rerun()
 
 
@@ -333,11 +332,14 @@ if not messages:
 # DISPLAY CHAT HISTORY
 # ==========================================
 
-messages = db.get_messages(st.session_state.chat_id)
+messages = db.get_messages(
+    st.session_state.chat_id
+)
 
 for message in messages:
 
     with st.chat_message(message["role"]):
+
         st.markdown(message["content"])
 
 
@@ -349,9 +351,12 @@ prompt = st.chat_input(
     "Ask CareerNexus AI anything..."
 )
 
+# Handle suggestion button prompts
+
 if "prompt" in st.session_state:
 
     prompt = st.session_state.prompt
+
     del st.session_state.prompt
 
 
@@ -382,18 +387,24 @@ if prompt:
         if len(prompt) > 35:
             title += "..."
 
-        db.update_chat_title(chat_id, title)
+        db.update_chat_title(
+            chat_id,
+            title
+        )
 
     # DISPLAY USER MESSAGE
 
     with st.chat_message("user"):
+
         st.markdown(prompt)
 
     # GENERATE AI RESPONSE
 
     with st.chat_message("assistant"):
 
-        with st.spinner("CareerNexus AI is thinking..."):
+        with st.spinner(
+            "CareerNexus AI is thinking..."
+        ):
 
             answer = get_ai_response(chat_id)
 
@@ -406,5 +417,7 @@ if prompt:
         "assistant",
         answer
     )
+
+    # REFRESH CHAT
 
     st.rerun()
